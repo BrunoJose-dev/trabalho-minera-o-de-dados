@@ -1,0 +1,164 @@
+# Trabalho de Inteligência Artificial
+
+## Classificação e Regressão
+
+**Aluno:** Bruno José dos Santos Silva
+**Data:** 18/04/2026
+
+---
+
+# Introdução
+
+Neste trabalho foi realizado um estudo utilizando técnicas de aprendizado de máquina em dois tipos de problemas bastante comuns na área de Inteligência Artificial: classificação e regressão.
+
+Para isso, foi utilizada uma base de dados para classificação e outra para regressão. Em cada base foram feitos dois treinamentos: o primeiro utilizando todos os atributos disponíveis e o segundo utilizando seleção de atributos, com o objetivo de comparar os resultados.
+
+Esse tipo de comparação é importante, pois em muitos casos alguns atributos podem não contribuir tanto para o modelo, podendo até prejudicar o desempenho.
+
+---
+
+# Bases de Dados Utilizadas
+
+## Base para Classificação
+
+A base escolhida foi a **Breast Cancer Wisconsin**, disponível na biblioteca Scikit-Learn.
+
+Essa base é utilizada para prever se um tumor é benigno ou maligno com base em características extraídas de exames.
+
+* Quantidade de registros: 569
+* Quantidade de atributos: 30
+* Tipo de problema: Classificação
+
+## Base para Regressão
+
+A base utilizada foi a **Diabetes Dataset**, também disponível no Scikit-Learn.
+
+O objetivo dessa base é prever a progressão da doença em pacientes com diabetes, a partir de dados clínicos.
+
+* Quantidade de registros: 442
+* Quantidade de atributos: 10
+* Tipo de problema: Regressão
+
+---
+
+# Pré-processamento e Análise dos Dados
+
+Antes do treinamento dos modelos, foi necessário preparar os dados.
+
+As etapas realizadas foram:
+
+* Separação entre atributos de entrada (X) e variável alvo (y);
+* Divisão entre dados de treino e teste;
+* Padronização dos dados na base de classificação;
+* Análise básica da estrutura dos dados.
+
+A divisão utilizada foi:
+
+* 70% dos dados para treino;
+* 30% dos dados para teste.
+
+Essa separação é importante para avaliar se o modelo realmente aprende ou apenas memoriza os dados.
+
+---
+
+# Modelos Utilizados
+
+## Classificação
+
+Foi utilizado o algoritmo Random Forest, que trabalha com várias árvores de decisão e costuma apresentar bons resultados em problemas de classificação.
+
+## Regressão
+
+Foi utilizado o algoritmo Regressão Linear, que busca encontrar uma relação entre os atributos e o valor que se deseja prever.
+
+---
+
+# Treinamentos Realizados
+
+Em cada base foram feitos dois testes.
+
+## Modelo normal
+
+Utilizando todos os atributos disponíveis.
+
+## Modelo com seleção de atributos
+
+Foi utilizada a técnica SelectKBest, mantendo apenas os atributos considerados mais relevantes.
+
+---
+
+# Resultados Obtidos
+
+## Classificação
+
+Resultados obtidos:
+
+* Precisão com todos os atributos: **97,08%**
+* Precisão com seleção de atributos: **94,74%**
+
+Atributos mantidos:
+
+[0, 2, 3, 6, 7, 20, 22, 23, 26, 27]
+
+### Análise
+
+O modelo utilizando todos os atributos apresentou melhor resultado.
+
+Mesmo reduzindo de 30 para 10 atributos, o desempenho continuou alto, mostrando que vários atributos possuem boa relevância.
+
+Porém, alguns atributos removidos provavelmente continham informações importantes para manter a precisão máxima.
+
+---
+
+## Regressão
+
+Resultados obtidos:
+
+### Modelo com todos os atributos
+
+* RMSE: 53,1202
+* R²: 0,4773
+
+### Modelo com seleção de atributos
+
+* RMSE: 53,6511
+* R²: 0,4668
+
+Atributos mantidos:
+
+[2, 3, 6, 7, 8]
+
+### Análise
+
+O modelo completo apresentou desempenho um pouco melhor.
+
+Após a seleção de atributos, o erro aumentou levemente e o valor de R² diminuiu.
+
+Mesmo assim, a diferença foi pequena, o que mostra que apenas parte dos atributos já representa boa parte das informações necessárias.
+
+---
+
+# Comparação Geral
+
+| Tipo          | Melhor Resultado   |
+| ------------- | ------------------ |
+| Classificação | Todos os atributos |
+| Regressão     | Todos os atributos |
+
+---
+
+# Conclusão
+
+Com a realização deste trabalho foi possível observar, na prática, a aplicação de técnicas de aprendizado de máquina em problemas de classificação e regressão.
+
+Também foi possível analisar a importância da seleção de atributos. Embora neste caso os modelos com todos os atributos tenham apresentado melhor desempenho, a diferença não foi muito grande.
+
+Isso mostra que a seleção de atributos pode ser útil para reduzir a complexidade do modelo e diminuir processamento, principalmente em bases maiores.
+
+De forma geral, o trabalho ajudou a entender melhor como preparar dados, treinar modelos e comparar resultados de forma objetiva.
+
+---
+
+# Código em Python
+
+(O código desenvolvido acompanha este relatório em arquivo separado.)
